@@ -8,7 +8,7 @@ import type {
 export class ClodApi implements ICredentialType {
 	name = 'clodApi';
 	displayName = 'CLōD API';
-	icon = 'file:clod-logo.svg';
+	icon = { light: 'file:clod-logo.svg', dark: 'file:clod-logo.svg' } as const;
 	documentationUrl = 'https://app.clod.io/user/documentation';
 
 	properties: INodeProperties[] = [

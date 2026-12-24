@@ -1,3 +1,3 @@
-import { ClodNode } from './nodes/ClodNode.node';
+import { Clod } from './nodes/Clod/Clod.node';
 
-export { ClodNode };
+export { Clod };

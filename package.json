@@ -12,7 +12,10 @@
     "llm"
   ],
   "license": "MIT",
-  "author": "CLōD <acct@lincoin.com>",
+  "author": {
+    "name": "CLōD",
+    "email": "acct@lincoin.com"
+  },
   "homepage": "https://clod.io",
   "repository": {
     "type": "git",
@@ -21,7 +24,7 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc && npm run copy-icons",
-    "copy-icons": "mkdir -p dist/icons dist/nodes && cp icons/* dist/icons/ 2>/dev/null || true && cp nodes/*.svg dist/nodes/ 2>/dev/null || true",
+    "copy-icons": "mkdir -p dist/icons dist/nodes dist/credentials && cp credentials/*.svg dist/credentials/ 2>/dev/null || true && cp icons/* dist/icons/ 2>/dev/null || true && mkdir -p dist/nodes/Clod && cp nodes/Clod/*.svg dist/nodes/Clod/ 2>/dev/null || true; cp nodes/*.svg dist/nodes/ 2>/dev/null || true",
     "dev": "n8n start",
     "lint": "tsc --noEmit",
     "prepublishOnly": "npm run build"
@@ -35,12 +38,12 @@
       "dist/credentials/ClodApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/ClodNode.node.js"
+      "dist/nodes/Clod/Clod.node.js"
     ]
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
-    "n8n-workflow": "^1.17.0",
+    "n8n-workflow": "^1.82.0",
     "typescript": "^5.3.0"
   },
   "peerDependencies": {

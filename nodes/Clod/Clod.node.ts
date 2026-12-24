@@ -8,13 +8,14 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError, NodeConnectionType, NodeOperationError } from 'n8n-workflow';
 
-export class ClodNode implements INodeType {
+export class Clod implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'CLōD',
 		name: 'clod',
-		icon: 'file:clod-logo.svg',
+		icon: { light: 'file:clod-logo.svg', dark: 'file:clod-logo.svg' },
 		group: ['transform'],
 		version: 1,
+		usableAsTool: true,
 		subtitle: '={{$parameter["model"]}}',
 		description: 'Interact with CLōD API (OpenAI-compatible)',
 		defaults: {
@@ -29,6 +30,21 @@ export class ClodNode implements INodeType {
 			},
 		],
 		properties: [
+			{
+				displayName: 'Operation',
+				name: 'operation',
+				type: 'options',
+				noDataExpression: true,
+				options: [
+					{
+						name: 'Create',
+						value: 'create',
+						action: 'Create a chat completion',
+						description: 'Create a chat completion with a CLōD model',
+					},
+				],
+				default: 'create',
+			},
 			{
 				displayName: 'Model',
 				name: 'model',
